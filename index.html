@@ -285,15 +285,61 @@ aside{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}
 aside i{position:absolute;font-style:normal}
 @media(prefers-reduced-motion:no-preference){.poster:not([hidden]) .page{animation:appear .23s ease-out}@keyframes appear{from{opacity:.45;translate:0 .6cqw}to{opacity:1;translate:0 0}}}
 @media (max-width:350px){footer button{padding:4px 5px;font-size:12px}.controls{height:44px}}
+
+/* Interactive envelope cover */
+#cover .cover-page{justify-content:center;gap:3cqw;padding:5cqw 2cqw 5cqw;background:radial-gradient(circle,#f9b2c8 1.05cqw,transparent 1.16cqw) 0 0/9cqw 9cqw;background-color:#fff6f9}
+#cover .cover-page::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,#fff6f9 18%,#fff6f9e0 45%,transparent 78%);z-index:-1}
+.cover-heading{font:700 8.4cqw/1.13 DynaPuff,Itim,sans-serif;color:var(--hot);letter-spacing:-.24cqw;text-shadow:0 .45cqw #ffdce7}
+.cover-heading small{display:block;font-size:6.1cqw;color:var(--brown);margin-bottom:1cqw;letter-spacing:0}
+.cover-sub{font-size:5cqw;color:var(--brown)}
+.mail-scene{width:82cqw;height:67cqw;display:grid;align-items:end;position:relative;isolation:isolate;perspective:110cqw;margin:0 auto}
+.mail-shadow{position:absolute;bottom:2.4cqw;left:7%;width:86%;height:4cqw;border-radius:50%;background:#b85b7440;filter:blur(2cqw)}
+.mail-envelope{width:100%;height:51.5cqw;position:relative;bottom:4cqw;transform:rotate(-4deg);transition:transform .45s ease;isolation:isolate}
+.mail-back{position:absolute;inset:0;background:#d94a75;border-radius:3.7cqw;box-shadow:0 2cqw 0 #b74d6c40,0 3cqw 5cqw #b65a7740;z-index:0}
+.mail-letter{position:absolute;left:5%;width:90%;height:91%;bottom:3%;border-radius:2.3cqw;background:#fffdf5;box-shadow:0 0 2cqw #bc436640;padding:2cqw;overflow:hidden;z-index:1;transform-origin:bottom center;transition:transform .65s cubic-bezier(.2,.8,.2,1) .3s}
+.mail-letter .mini-card{height:100%;border:.45cqw dashed #f5a4bc;border-radius:1.6cqw;display:grid;place-items:center;overflow:hidden}
+.mail-letter .original{width:100%;margin:0;clip-path:none}
+.mail-pocket{position:absolute;inset:0;z-index:3;border-radius:3.7cqw;overflow:hidden;pointer-events:none}
+.mail-pocket::before{content:"";position:absolute;inset:0;background:linear-gradient(142deg,#ffb9d0,#f993b3);clip-path:polygon(0 0,55% 55%,0 100%)}
+.mail-pocket::after{content:"";position:absolute;inset:0;background:linear-gradient(225deg,#fca3c2,#f57fa5);clip-path:polygon(100% 0,45% 55%,100% 100%)}
+.mail-bottom{position:absolute;inset:0;background:linear-gradient(155deg,#ffd1e0,#ffabc8 70%);clip-path:polygon(0 100%,50% 38%,100% 100%);z-index:1}
+.mail-bottom::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,#fff7fb 1.12cqw,transparent 1.24cqw) 0 0/8cqw 8cqw;opacity:.8}
+.mail-flap{position:absolute;inset:0;z-index:4;transform-origin:top center;transition:transform .48s ease-in-out,z-index 0s .22s;pointer-events:none}
+.mail-flap::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#ff80ac,#f75d90);clip-path:polygon(0 0,100% 0,52% 70%,48% 70%);border-radius:3.7cqw}
+.mail-flap::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#fff3 50%,transparent 50%) 0 0/7cqw 7cqw,linear-gradient(0deg,#fff3 50%,transparent 50%) 0 0/7cqw 7cqw;clip-path:polygon(0 0,100% 0,52% 70%,48% 70%);border-radius:3.7cqw}
+.mail-seal{position:absolute;top:59%;left:50%;transform:translate(-50%,-50%);width:16cqw;aspect-ratio:1;border-radius:50%;z-index:6;background:#e94e78;border:1cqw solid #fc9db7;box-shadow:0 1cqw 0 #ad3659,0 2cqw 3cqw #bc527b70;color:#fff7e7;display:grid;place-items:center;font-size:9cqw;line-height:1;transition:transform .24s,opacity .24s}
+.mail-spark{position:absolute;color:#ffcf64;font-style:normal;font-size:8cqw;line-height:1;z-index:-1}
+.mail-spark.one{top:18%;left:3%;transform:rotate(-15deg)}
+.mail-spark.two{top:8%;right:9%;font-size:5cqw;color:#a3c96d}
+.mail-spark.three{bottom:7%;right:1%;font-size:6cqw;color:#8fcbe2}
+#cover .cover-cta{display:inline-block;font-size:5.2cqw;padding:2.7cqw 7cqw;box-shadow:0 1cqw #d84f77;transition:opacity .2s,transform .2s}
+#cover .cover-cta::before{content:"✦ ";color:#ffe8ad}
+#cover:hover .mail-envelope{transform:rotate(0deg) translateY(-1cqw)}
+#cover.opening{cursor:default}
+#cover.opening .mail-envelope{transform:rotate(0deg)}
+#cover.opening .mail-seal{transform:translate(-50%,-50%) scale(1.5);opacity:0}
+#cover.opening .mail-flap{transform:rotateX(180deg);z-index:0}
+#cover.opening .mail-letter{transform:translateY(-63%) rotate(2deg);z-index:2}
+#cover.opening .cover-cta{opacity:.4;transform:translateY(1cqw)}
+@media(prefers-reduced-motion:reduce){.mail-envelope,.mail-letter,.mail-flap,.mail-seal,#cover .cover-cta{transition:none!important}}
 </style>
 </head>
 <body>
 <main>
-<button id="cover" aria-label="เปิดการ์ดเชิญปีใหม่"><div class="poster"><div class="paper"><div class="page cover-page">
-<div class="original title-only"><img data-reference alt="You're Invited! New Year Party"></div>
-<div class="art"><img data-art alt="ลูกโป่งลายจุดและลายสก๊อตกับซองจดหมายสีชมพู"></div>
-<p class="year">2027</p>
-<span class="cta">แตะเพื่อเปิดการ์ด</span>
+<button id="cover" aria-label="เปิดซองจดหมายเชิญงานปีใหม่"><div class="poster"><div class="paper"><div class="page cover-page">
+<h1 class="cover-heading"><small>You've got mail!</small>New Year Party<br>2027</h1>
+<p class="cover-sub">มีจดหมายถึงคุณ 💌</p>
+<div class="mail-scene" aria-hidden="true">
+<i class="mail-spark one">✦</i><i class="mail-spark two">✧</i><i class="mail-spark three">✦</i>
+<div class="mail-shadow"></div>
+<div class="mail-envelope">
+<div class="mail-back"></div>
+<div class="mail-letter"><div class="mini-card"><div class="original title-only"><img data-reference alt=""></div></div></div>
+<div class="mail-pocket"><div class="mail-bottom"></div></div>
+<div class="mail-flap"></div>
+<div class="mail-seal">♥</div>
+</div></div>
+<span class="cta cover-cta">แตะเพื่อเปิดซองจดหมาย</span>
 </div></div></div></button>
 <article class="poster" id="invite" hidden><div class="paper"><section class="page invite-page">
 <div class="original full-invitation"><img data-reference alt="คำเชิญงานปีใหม่ วันที่ 2 มกราคม 2570 สถานที่ บ้านคุณอำนาจ เวลา 17.00 น. เป็นต้นไป"><span class="time-correction" aria-hidden="true">17.00</span></div>
@@ -362,8 +408,14 @@ function show(n){
  tune([[523,659,784,1047],[659,880],[784,988,1175]][n]);
  if(n===2)burst(24);
 }
-function home(){page=-1;pages.forEach(p=>p.hidden=true);$('#cover').hidden=false;$('.controls').hidden=true;$('#home').hidden=$('#zoom').hidden=true;document.body.classList.remove('zoom');$('#zoom').textContent='＋ ขยาย';$('aside').replaceChildren();scrollTo(0,0)}
-$('#cover').onclick=()=>{show(0);burst(48)};$('#home').onclick=home;
+let opening=false;
+function home(){opening=false;$('#cover').classList.remove('opening');$('#cover').removeAttribute('aria-disabled');page=-1;pages.forEach(p=>p.hidden=true);$('#cover').hidden=false;$('.controls').hidden=true;$('#home').hidden=$('#zoom').hidden=true;document.body.classList.remove('zoom');$('#zoom').textContent='＋ ขยาย';$('aside').replaceChildren();scrollTo(0,0)}
+$('#cover').onclick=()=>{
+ if(opening||page>=0)return;
+ opening=true;$('#cover').classList.add('opening');$('#cover').setAttribute('aria-disabled','true');
+ tune([523,659]);
+ setTimeout(()=>{show(0);burst(48);$('#cover').classList.remove('opening');$('#cover').removeAttribute('aria-disabled');opening=false;$('#next').focus({preventScroll:true});},reduced.matches?0:1130);
+};$('#home').onclick=home;
 $('#prev').onclick=()=>show(page-1);$('#next').onclick=()=>show(page+1);
 $('#zoom').onclick=e=>{e.currentTarget.textContent=document.body.classList.toggle('zoom')?'− ย่อ':'＋ ขยาย';scrollTo(0,0)};
 $('#sound').onclick=e=>{enabled=!enabled;e.currentTarget.textContent=enabled?'♫ เปิดเสียงอยู่':'♫ ปิดเสียงอยู่';if(enabled)tune([659,784]);else audio?.suspend()};
